@@ -3,9 +3,551 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Sentence</title>
+    <title>Sabarinathan M B | AIML Student & Developer</title>
+    <meta name="description" content="Portfolio of Sabarinathan M B - AIML Student @ Sri Eshwar College of Engineering. Exploring machine learning, web development, and design.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello World! This is a simple sentence in an HTML file.</h1>
+    <!-- Custom Cursor elements -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Background Canvas Stack -->
+    <canvas id="webglCanvas"></canvas>
+    <canvas id="neuralCanvas"></canvas>
+
+    <!-- Cinematic Overlays -->
+    <div class="film-grain"></div>
+    <div class="spotlight-overlay"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">portfolio</a>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Smooth scroll wrapper -->
+    <div id="smoothScrollWrapper">
+        <main>
+            <!-- Hero Section -->
+            <section id="hero" class="hero-section">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <div class="badge-tag scale-reveal">AIML Engineering Student</div>
+                        <h1 class="hero-name title-reveal">
+                            <span class="reveal-wrapper"><span class="reveal-item">Sabarinathan</span></span>
+                            <span class="reveal-wrapper"><span class="reveal-item">M B</span></span>
+                        </h1>
+                        <p class="hero-subtitle fade-reveal">Building intelligent solutions & web apps.</p>
+                        <p class="hero-intro fade-reveal">
+                            I'm an Artificial Intelligence & Machine Learning student at Sri Eshwar College of Engineering. I focus on developing clean, responsive frontends, backend APIs, and exploring predictive AI pipelines.
+                        </p>
+                        <div class="hero-cta fade-reveal">
+                            <a href="#projects" class="btn btn-primary magnet-target">
+                                Explore Projects
+                                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                            <div class="social-icons">
+                                <a href="https://github.com/Sabarinathan-mb" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link magnet-target">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </a>
+                                <a href="https://linkedin.com/in/sabarinathan-mb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link magnet-target">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Visual profile frame -->
+                    <div class="hero-visual parallax-visual">
+                        <div class="profile-photo-wrapper glass hover-tilt">
+                            <div class="profile-photo-inner">
+                                <img src="profile.jpeg" alt="Sabarinathan M B" class="profile-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#about" class="scroll-indicator" aria-label="Scroll Down">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                </a>
+                <div class="section-divider-container">
+                    <svg class="morphing-divider" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path fill="rgba(9, 9, 11, 0.04)" d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z">
+                            <animate attributeName="d" dur="12s" repeatCount="indefinite"
+                                values="
+                                    M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,64L120,53.3C240,43,480,21,720,32C960,43,1200,85,1320,106.7L1440,128L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z
+                                " />
+                        </path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="about" class="about-section trigger-reveal">
+                <div class="container">
+                    <h2 class="section-title reveal-text">Education</h2>
+                    
+                    <div class="about-grid">
+                        <div class="about-info-panel glass hover-tilt">
+                            <h3>About Me</h3>
+                            <p>
+                                I am a student pursuing my B.E. in Computer Science and Engineering with a specialization in Artificial Intelligence & Machine Learning. I like developing both front-end and back-end systems, and trying to integrate machine learning techniques into practical web applications.
+                            </p>
+                            <p>
+                                Driven by continuous learning, I participate in hackathons to rapidly prototype solutions under time constraints and build new tech skills along the way.
+                            </p>
+                            <p>
+                                I have a growing passion for <strong>Data Engineering</strong> — designing robust data pipelines, working with structured and unstructured datasets, and transforming raw data into actionable insights using tools like Pandas, SQL, and XGBoost.
+                            </p>
+                            <div class="about-interest-tag">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                                Data Engineering Enthusiast
+                            </div>
+                        </div>
+                        
+                        <div class="education-timeline">
+                            <div class="timeline-card glass hover-tilt">
+                                <div class="timeline-marker"></div>
+                                <span class="timeline-year">2024 — 2028</span>
+                                <h4>B.E. CSE (AIML)</h4>
+                                <p class="timeline-institution">Sri Eshwar College of Engineering</p>
+                                <div class="timeline-meta">
+                                    <span class="meta-badge">CGPA: 7.86</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-card glass hover-tilt">
+                                <div class="timeline-marker"></div>
+                                <span class="timeline-year">2022 — 2024</span>
+                                <h4>HSC</h4>
+                                <p class="timeline-institution">Shri Vidhya Mandhir</p>
+                                <div class="timeline-meta">
+                                    <span class="meta-badge">Score: 83.8%</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-card glass hover-tilt">
+                                <div class="timeline-marker"></div>
+                                <span class="timeline-year">2021 — 2022</span>
+                                <h4>SSLC</h4>
+                                <p class="timeline-institution">Shri Vidhya Mandhir</p>
+                                <div class="timeline-meta">
+                                    <span class="meta-badge">Score: 81.4%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-divider-container">
+                    <svg class="morphing-divider" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path fill="rgba(9, 9, 11, 0.04)" d="M0,64L120,58.7C240,53,480,43,720,48C960,53,1200,75,1320,85.3L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z">
+                            <animate attributeName="d" dur="15s" repeatCount="indefinite"
+                                values="
+                                    M0,64L120,58.7C240,53,480,43,720,48C960,53,1200,75,1320,85.3L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,32L120,48C240,64,480,96,720,96C960,96,1200,64,1320,48L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,64L120,58.7C240,53,480,43,720,48C960,53,1200,75,1320,85.3L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z
+                                " />
+                        </path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="skills-section trigger-reveal">
+                <div class="container">
+                    <h2 class="section-title reveal-text">Technical Expertise</h2>
+                    <p class="section-subtitle-text">My skillset and current proficiency levels:</p>
+                    
+                    <div class="skills-grid">
+                        <!-- Python (Moderate) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-card-icon py-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <h3>Python</h3>
+                            <span class="proficiency-pill moderate">Moderate</span>
+                            <ul class="skills-item-list">
+                                <li>Python Basics</li>
+                                <li>Pandas Library</li>
+                                <li>Data Analysis basics</li>
+                            </ul>
+                        </div>
+
+                        <!-- Frontend (Basics) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-category-card-glow"></div>
+                            <div class="skill-card-icon fe-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            </div>
+                            <h3>Frontend</h3>
+                            <span class="proficiency-pill beginner">Basics</span>
+                            <ul class="skills-item-list">
+                                <li>HTML5 & CSS3</li>
+                                <li>JavaScript (ES6+)</li>
+                                <li>React.js</li>
+                            </ul>
+                        </div>
+
+                        <!-- Backend (Basics) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-card-icon be-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            </div>
+                            <h3>Backend</h3>
+                            <span class="proficiency-pill beginner">Basics</span>
+                            <ul class="skills-item-list">
+                                <li>Node.js</li>
+                                <li>Express.js</li>
+                                <li>RESTful API concepts</li>
+                            </ul>
+                        </div>
+
+                        <!-- Database (Basics) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-card-icon db-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                            </div>
+                            <h3>Database</h3>
+                            <span class="proficiency-pill beginner">Basics</span>
+                            <ul class="skills-item-list">
+                                <li>MongoDB</li>
+                                <li>SQL / Relational DBs</li>
+                            </ul>
+                        </div>
+
+                        <!-- Languages (Beginner) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-card-icon lang-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            </div>
+                            <h3>Programming</h3>
+                            <span class="proficiency-pill beginner">Beginner</span>
+                            <ul class="skills-item-list">
+                                <li>C</li>
+                                <li>C++</li>
+                                <li>Java</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tools (Basics) -->
+                        <div class="skill-category-card glass hover-tilt">
+                            <div class="skill-card-icon tools-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            </div>
+                            <h3>Tools & Design</h3>
+                            <span class="proficiency-pill beginner">Basics</span>
+                            <ul class="skills-item-list">
+                                <li>GitHub / Git</li>
+                                <li>VS Code</li>
+                                <li>Figma</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Coding Profiles Sub-section -->
+                    <div class="profiles-container glass hover-tilt">
+                        <h3>Coding Profiles</h3>
+                        <div class="profiles-flex">
+                            <div class="profile-item">
+                                <div class="profile-brand">LeetCode</div>
+                                <div class="profile-detail">Global Rank: <span class="highlight">2,156,786</span></div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-brand">SkillRack</div>
+                                <div class="profile-detail"><span class="highlight">540+</span> Problems Solved</div>
+                                <div class="profile-detail"><span class="highlight">140+</span> Bronze Medals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-divider-container">
+                    <svg class="morphing-divider" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path fill="rgba(9, 9, 11, 0.04)" d="M0,32L120,48C240,64,480,96,720,96C960,96,1200,64,1320,48L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z">
+                            <animate attributeName="d" dur="18s" repeatCount="indefinite"
+                                values="
+                                    M0,32L120,48C240,64,480,96,720,96C960,96,1200,64,1320,48L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,80L120,74.7C240,69,480,59,720,64C960,69,1200,85,1320,96L1440,106.7L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,32L120,48C240,64,480,96,720,96C960,96,1200,64,1320,48L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z
+                                " />
+                        </path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Projects Section: Horizontal Scroll Showcase (Royal Enfield inspired) -->
+            <section id="projects" class="projects-horizontal-section">
+                <div class="projects-sticky-container">
+                    <div class="projects-horizontal-header container">
+                        <div class="title-meta-wrap">
+                            <h2 class="section-title reveal-text">Projects</h2>
+                            <p class="scroll-tip-text">Scroll to explore my creations</p>
+                        </div>
+                        <div class="scroll-arrow-indicator">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="projects-horizontal-track">
+                        <!-- Project 1: APEP -->
+                        <div class="project-horizontal-item">
+                            <div class="project-slide-card glass hover-tilt">
+                                <span class="card-number">01</span>
+                                <div class="project-badge">Featured</div>
+                                <h3 class="project-title">APEP – AI-Powered Productivity & Focus App</h3>
+                                <p class="project-role">Role: UI/UX Designer & Developer (Team of 4)</p>
+                                <p class="project-text">
+                                    A mobile app concept designed to help users manage phone addiction, enhance productivity, and regulate neurochemical patterns (dopamine, etc.).
+                                </p>
+                                <ul class="project-bullets">
+                                    <li>Designed end-to-end UI/UX wireframes, high-fidelity prototypes, and a complete design system in Figma.</li>
+                                    <li>Translated Figma designs into responsive Flutter UI elements.</li>
+                                    <li>Incorporated personalized AI-driven productivity insights and mood-regulation recommendations.</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span>Flutter</span>
+                                    <span>Dart</span>
+                                    <span>Python</span>
+                                    <span>AI/ML</span>
+                                    <span>Figma</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2: Student Attendance Tracker -->
+                        <div class="project-horizontal-item">
+                            <div class="project-slide-card glass hover-tilt">
+                                <span class="card-number">02</span>
+                                <div class="project-badge">Web Application</div>
+                                <h3 class="project-title">Student Attendance Tracker</h3>
+                                <p class="project-role">Full-Stack Web App</p>
+                                <p class="project-text">
+                                    A complete attendance management platform tailored for academic environments.
+                                </p>
+                                <ul class="project-bullets">
+                                    <li>Created teacher dashboard showing attendance statistics (highest/lowest), student counts, and class logs.</li>
+                                    <li>Implemented dynamic sorting, percentage calculations, and visual color-coded badges for easy reading.</li>
+                                    <li>Developed student profile interfaces showing detailed breakdown of attendance.</li>
+                                    <li>Built Express.js API backend routes for marking daily attendance and adding students.</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span>Node.js</span>
+                                    <span>Express</span>
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3: Gym Injury Risk Predictor -->
+                        <div class="project-horizontal-item">
+                            <div class="project-slide-card glass hover-tilt">
+                                <span class="card-number">03</span>
+                                <div class="project-badge">Machine Learning</div>
+                                <h3 class="project-title">Gym Injury Risk Predictor</h3>
+                                <p class="project-role">ML Web App</p>
+                                <p class="project-text">
+                                    A machine learning powered web tool that estimates injury risk during workouts.
+                                </p>
+                                <ul class="project-bullets">
+                                    <li>Predicts gym user injury risk (Low, Medium, or High) based on user fitness inputs.</li>
+                                    <li>Trained a Random Forest Classifier on synthetic fitness datasets.</li>
+                                    <li>Built an end-to-end ML pipeline with Python, Flask, scikit-learn, and a clean HTML/CSS web interface.</li>
+                                </ul>
+                                <div class="project-tags">
+                                    <span>Python</span>
+                                    <span>Flask</span>
+                                    <span>pandas</span>
+                                    <span>scikit-learn</span>
+                                    <span>HTML/CSS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- End Screen Call to action inside projects -->
+                        <div class="project-horizontal-item end-slide">
+                            <div class="project-slide-card glass hover-tilt flex-center-card">
+                                <h3>Interested in collaborating?</h3>
+                                <p>Scroll down to connect or browse my achievements next.</p>
+                                <a href="#contact" class="btn btn-primary magnet-target">Get in Touch</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="experience-section trigger-reveal">
+                <div class="container">
+                    <h2 class="section-title reveal-text">Work Experience</h2>
+                    
+                    <div class="experience-timeline-container">
+                        <div class="experience-item glass hover-tilt">
+                            <div class="exp-header">
+                                <div>
+                                    <h3 class="exp-role">MERN Stack Developer Intern</h3>
+                                    <div class="exp-company">Better Tomorrow</div>
+                                </div>
+                                <span class="exp-date">2025</span>
+                            </div>
+                            <ul class="exp-details">
+                                <li>Built a scalable web application with responsive UI/UX, real-time data processing, and robust RESTful APIs.</li>
+                                <li>Implemented secure user authentication/authorization modules.</li>
+                                <li>Integrated AI-driven features and cloud-hosted database solutions to boost overall application speed and responsiveness.</li>
+                            </ul>
+                            <div class="exp-tech-tags">
+                                <span>MongoDB</span>
+                                <span>Express.js</span>
+                                <span>React</span>
+                                <span>Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-divider-container">
+                    <svg class="morphing-divider" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path fill="rgba(9, 9, 11, 0.04)" d="M0,96L120,80C240,64,480,32,720,32C960,32,1200,64,1320,80L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z">
+                            <animate attributeName="d" dur="14s" repeatCount="indefinite"
+                                values="
+                                    M0,96L120,80C240,64,480,32,720,32C960,32,1200,64,1320,80L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,32L120,48C240,64,480,96,720,96C960,96,1200,64,1320,48L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,96L120,80C240,64,480,32,720,32C960,32,1200,64,1320,80L1440,96L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z
+                                " />
+                        </path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section id="achievements" class="achievements-section trigger-reveal">
+                <div class="container">
+                    <h2 class="section-title reveal-text">Achievements & Hackathons</h2>
+                    
+                    <div class="achievements-grid">
+                        <!-- Achievement 1 -->
+                        <div class="achievement-card glass hover-tilt">
+                            <div class="achievement-icon">🏆</div>
+                            <h3>1st Place, Project Expo</h3>
+                            <p class="achievement-event">Plant Demand Forecasting Model</p>
+                            <p class="achievement-desc">
+                                Built and tuned an XGBoost regression model pipeline for time-series demand forecasting, featuring key data engineering on historical plant production logs.
+                            </p>
+                            <div class="achievement-tags">
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                                <span>Pandas</span>
+                                <span>Predictive Analytics</span>
+                            </div>
+                        </div>
+
+                        <!-- Achievement 2 -->
+                        <div class="achievement-card glass hover-tilt">
+                            <div class="achievement-icon">⚡</div>
+                            <h3>NIRMAVORA FEST 2026</h3>
+                            <p class="achievement-event">Hackathon Participant</p>
+                            <p class="achievement-desc">
+                                Participated in an intensive, 8-hour rapid prototyping hackathon at Kumaraswamy Engineering College, solving time-sensitive engineering problems.
+                            </p>
+                        </div>
+
+                        <!-- Achievement 3 -->
+                        <div class="achievement-card glass hover-tilt">
+                            <div class="achievement-icon">🥉</div>
+                            <h3>2nd Runner Up</h3>
+                            <p class="achievement-event">Karpagam Hackfest (2024)</p>
+                            <p class="achievement-desc">
+                                Recognized for the APEP mobile application concept among numerous teams in an inter-college competition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-divider-container">
+                    <svg class="morphing-divider" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                        <path fill="rgba(9, 9, 11, 0.04)" d="M0,64L120,53.3C240,43,480,21,720,32C960,43,1200,85,1320,106.7L1440,128L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z">
+                            <animate attributeName="d" dur="16s" repeatCount="indefinite"
+                                values="
+                                    M0,64L120,53.3C240,43,480,21,720,32C960,43,1200,85,1320,106.7L1440,128L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z;
+                                    M0,64L120,53.3C240,43,480,21,720,32C960,43,1200,85,1320,106.7L1440,128L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z
+                                " />
+                        </path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section trigger-reveal">
+                <div class="container">
+                    <div class="contact-card glass hover-tilt">
+                        <h2 class="section-title text-center">Get In Touch</h2>
+                        <p class="contact-lead text-center">
+                            Have an idea to collaborate on, a question, or just want to connect? Reach out below!
+                        </p>
+                        
+                        <div class="contact-details">
+                            <a href="mailto:sabarinathan.mb2024aiml@sece.ac.in" class="contact-method magnet-target">
+                                <div class="method-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </div>
+                                <span class="method-label">Email</span>
+                                <span class="method-value">sabarinathan.mb2024aiml@sece.ac.in</span>
+                            </a>
+
+                            <a href="https://linkedin.com/in/sabarinathan-mb" target="_blank" rel="noopener noreferrer" class="contact-method magnet-target">
+                                <div class="method-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </div>
+                                <span class="method-label">LinkedIn</span>
+                                <span class="method-value">linkedin.com/in/sabarinathan-mb</span>
+                            </a>
+
+                            <a href="https://github.com/Sabarinathan-mb" target="_blank" rel="noopener noreferrer" class="contact-method magnet-target">
+                                <div class="method-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </div>
+                                <span class="method-label">GitHub</span>
+                                <span class="method-value">github.com/Sabarinathan-mb</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-content">
+                <p>&copy; 2026 Sabarinathan M B. Built with vanilla HTML, CSS, and JS.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
